@@ -1,0 +1,465 @@
+{
+  "$schema": "deployment-scenarios-schema",
+  "version": "1.0",
+  "description": "Tabletop deployment zone configurations for 72x48 inch battlefield (2 players). All measurements in inches, using 6-inch grid multiples.",
+  "scenarios": [
+      {
+        "id": "alternating-sectors",
+        "title": "Alternating Sectors",
+        "description": "Player zones alternate across the battlefield for maximum tactical variance.",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 12 },
+              { "player": 1, "type": "rect", "x": 24, "y": 0, "w": 12, "h": 12 },
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 12, "h": 12 },
+              { "player": 1, "type": "rect", "x": 12, "y": 36, "w": 12, "h": 12 },
+              { "player": 0, "type": "rect", "x": 36, "y": 36, "w": 12, "h": 12 },
+              { "player": 1, "type": "rect", "x": 60, "y": 36, "w": 12, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "angled-frontlines",
+        "title": "Angled Frontlines",
+        "description": "Parallelogram-shaped zones creating diagonal battle lines with 24-inch spacing.",
+        "shape": "rect",
+        "isSplit": false,
+        "comment": "Large parallelograms spanning most of board width",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 42, "y": 12}, {"x": 12, "y": 12}] },
+              { "player": 1, "type": "poly", "points": [{"x": 30, "y": 36}, {"x": 60, "y": 36}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "bastion-and-flank",
+        "title": "Bastion & Flank (Mixed)",
+        "description": "Combines angular and round zones on different battlefield edges.",
+        "shape": "mixed",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+              { "player": 0, "type": "semicircle", "cx": 0, "cy": 36, "r": 12, "edge": "left" },
+              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+              { "player": 1, "type": "semicircle", "cx": 72, "cy": 12, "r": 12, "edge": "right" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "circle-flanks",
+        "title": "Circle Flanks (Cross-edge)",
+        "description": "Combination of corner quarter-circle and opposite semicircle.",
+        "shape": "round",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "quartercircle", "cx": 6, "cy": 0, "r": 18, "corner": "tl" },
+              { "player": 1, "type": "quartercircle", "cx": 66, "cy": 48, "r": 18, "corner": "br" },
+              { "player": 1, "type": "quartercircle", "cx": 66, "cy": 0, "r": 18, "corner": "tr" },
+              { "player": 0, "type": "quartercircle", "cx": 6, "cy": 48, "r": 18, "corner": "bl" },
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 6, "h": 48 },
+              { "player": 1, "type": "rect", "x": 66, "y": 0, "w": 6, "h": 48 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corner-deployment",
+        "title": "Corner Deployment (Rectangles)",
+        "description": "Diagonally opposed zones in corners for dynamic flanking.",
+        "shape": "rect",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
+              { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
+              { "player": 1, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "corner-stronghold",
+        "title": "Corner Stronghold (Combined)",
+        "description": "Each player gets a rectangular zone plus a rounded corner fortification.",
+        "shape": "mixed",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
+              { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 },
+              { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 0},{"x": 24, "y": 0}] },
+              { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 48},{"x": 48, "y": 48}] }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 },
+              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
+              { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 48},{"x": 24, "y": 48}] },
+              { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 0},{"x": 48, "y": 0}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "dawn-of-war",
+        "title": "Dawn of War (Long Edges)",
+        "description": "Classic opposing deployment along the 72\" edges.",
+        "shape": "rect",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 },
+              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 },
+              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "diagonal-split",
+        "title": "Diagonal Split (Ecke & Seite)",
+        "description": "Players distribute across two different edges with 24\" buffer.",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 12 },
+              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+              { "player": 1, "type": "rect", "x": 60, "y": 12, "w": 12, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "disordered",
+        "title": "Disordered",
+        "description": "Four triangular zones creating a diamond pattern with alternating players.",
+        "shape": "rect",
+        "isSplit": true,
+        "comment": "Diamond pattern with 12-inch spacing between zones",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 0, "y": 24}, {"x": 72, "y": 0}] },
+              { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 72, "y": 24}, {"x": 72, "y": 48}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "double-flanks",
+        "title": "Double Flanks (Multi-part)",
+        "description": "Each player starts in two separate edge zones (total 576 sq in).",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
+              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
+              { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "double-flanks-alternate",
+        "title": "Double Flanks Alternate",
+        "description": "Each player starts in two separate edge zones (total 576 sq in).",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
+              { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
+              { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "double-semicircles",
+        "title": "Double Semicircles (Multi-part)",
+        "description": "Two semicircles per player along the long edges (total ~452 sq in).",
+        "shape": "round",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
+              { "player": 0, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
+              { "player": 1, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
+              { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "four-corners-grid-2",
+        "title": "Four Corners Alternate",
+        "description": "Four equal zones in corners - perfect for alternating player assignments.",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
+              { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
+              { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "four-corners-grid",
+        "title": "Four Corners Grid",
+        "description": "Four equal zones in corners - perfect for alternating player assignments.",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
+              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
+              { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
+              { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "four-equal-curves",
+        "title": "Four Equal Curves",
+        "description": "Four equal semicircular zones - balanced for alternating patterns.",
+        "shape": "round",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
+              { "player": 1, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
+              { "player": 0, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
+              { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "frontal-clash",
+        "title": "Frontal Clash",
+        "description": "Stepped formations on short edges creating narrow engagement corridor.",
+        "shape": "rect",
+        "isSplit": false,
+        "comment": "Notched zones: approximately 72-inch × 18-inch with notches",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 18}, {"x": 24, "y": 18}, {"x": 24, "y": 12}, {"x": 0, "y": 12}] },
+              { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 0, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 30}, {"x": 48, "y": 30}, {"x": 48, "y": 36}, {"x": 72, "y": 36}, {"x": 72, "y": 48}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "hammer-and-anvil",
+        "title": "Hammer & Anvil (Short Edges)",
+        "description": "Deployment at the two 48\" short sides with deep center.",
+        "shape": "rect",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 },
+              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 },
+              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "offset-edges",
+        "title": "Offset Edges",
+        "description": "Centered or slightly offset rectangles along opposing edges.",
+        "shape": "rect",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 12, "y": 0, "w": 48, "h": 12 },
+              { "player": 1, "type": "rect", "x": 12, "y": 36, "w": 48, "h": 12 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "pincer-attack",
+        "title": "Pincer Attack (Cross-edge)",
+        "description": "Separate zones on different battlefield edges for maximum variance.",
+        "shape": "rect",
+        "isSplit": true,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 24 },
+              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+              { "player": 1, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 24 }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "rect", "x": 36, "y": 0, "w": 36, "h": 12 },
+              { "player": 0, "type": "rect", "x": 60, "y": 24, "w": 12, "h": 24 },
+              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 36, "h": 12 },
+              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 24 }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "quarter-circles-diagonal",
+        "title": "Quarter Circles (Diagonal)",
+        "description": "Quickly measured by radius from opposing corners.",
+        "shape": "round",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "quartercircle", "cx": 0, "cy": 0, "r": 32, "corner": "tl" },
+              { "player": 1, "type": "quartercircle", "cx": 72, "cy": 48, "r": 32, "corner": "br" }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "quartercircle", "cx": 72, "cy": 0, "r": 32, "corner": "tr" },
+              { "player": 1, "type": "quartercircle", "cx": 0, "cy": 48, "r": 32, "corner": "bl" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "semicircles-short",
+        "title": "Semicircles (Short Edges)",
+        "description": "Large circular sectors at the two 48\" ends of the battlefield.",
+        "shape": "round",
+        "isSplit": false,
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "semicircle", "cx": 0, "cy": 24, "r": 24, "edge": "left" },
+              { "player": 1, "type": "semicircle", "cx": 72, "cy": 24, "r": 24, "edge": "right" }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "side-battle",
+        "title": "Side Battle",
+        "description": "Diagonal split across battlefield with proper spacing.",
+        "shape": "rect",
+        "isSplit": false,
+        "comment": "Diagonal zones with offset for 24-inch spacing",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 18}, {"x": 0, "y": 48}, {"x": 54, "y": 48}] },
+              { "player": 1, "type": "poly", "points": [{"x": 18, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 30}] }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 0, "y": 30}] },
+              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 18}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "spearhead",
+        "title": "Spearhead",
+        "description": "Triangular spearhead formations pointing toward battlefield center.",
+        "shape": "rect",
+        "isSplit": false,
+        "comment": "Triangle zones with 24-inch gap in center",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 24}, {"x": 0, "y": 48}] },
+              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 24}, {"x": 72, "y": 48}] }
+            ]
+          }
+        ]
+      },
+      {
+        "id": "tactical-push",
+        "title": "Tactical Push",
+        "description": "Interlocking notched zones on opposite edges for tactical depth.",
+        "shape": "rect",
+        "isSplit": false,
+        "comment": "Notched zones: approximately 24-inch × 48-inch with notches",
+        "variants": [
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 0}, {"x": 24, "y": 12}, {"x": 18, "y": 12}, {"x": 18, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 48}, {"x": 0, "y": 48}] },
+              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 0}, {"x": 48, "y": 12}, {"x": 54, "y": 12}, {"x": 54, "y": 36}, {"x": 48, "y": 36}, {"x": 48, "y": 48}, {"x": 72, "y": 48}] }
+            ]
+          },
+          {
+            "zones": [
+              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 18, "y": 0}, {"x": 18, "y": 12}, {"x": 24, "y": 12}, {"x": 24, "y": 36}, {"x": 18, "y": 36}, {"x": 18, "y": 48}, {"x": 0, "y": 48}] },
+              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 54, "y": 0}, {"x": 54, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 36}, {"x": 54, "y": 36}, {"x": 54, "y": 48}, {"x": 72, "y": 48}] }
+            ]
+          }
+        ]
+      }
+    ]
+}

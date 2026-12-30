@@ -12,6 +12,15 @@
 
   <button
       type="button"
+      (click)="createTabletopDeployment()"
+    mat-stroked-button
+      class="open-dialog-btn deployment-btn"
+  >
+    <mat-icon>grid_on</mat-icon> Create Tabletop Deployment
+  </button>
+
+  <button
+      type="button"
       (click)="openCreateFabMatchDialog()"
       aria-haspopup="dialog"
     mat-stroked-button

@@ -54,4 +54,10 @@ export class HomeComponent {
       }
     });
   }
+
+  createTabletopDeployment(): void {
+    void this.router.navigate(['tabletop-deployment-generator'], {
+      state: { clearDeployment: true },
+    });
+  }
 }

@@ -17,6 +17,11 @@ export const routes: Routes = [
     title: 'FAB Match | Strategium',
     },
     {
+    path: 'tabletop-deployment-generator',
+    loadComponent: () => import('./component/tabletop-deployment-generator/tabletop-deployment-generator').then(module => module.TabletopDeploymentGeneratorComponent),
+    title: 'Deployment Zone Generator | Strategium',
+    },
+    {
     path: 'home',
     redirectTo: '',
     pathMatch: 'full',
