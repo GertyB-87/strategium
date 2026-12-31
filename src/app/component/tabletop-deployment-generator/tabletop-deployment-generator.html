@@ -55,15 +55,32 @@
               <p class="scenario-desc">{{ scenario.arch.desc }}</p>
             </div>
             <div class="distance-badge">
-              <span class="distance-label">Frontline Distance (18"–24")</span>
+              <span class="distance-label">Frontline Distance (12"–24")</span>
               <span class="distance-value">{{ scenario.distInfo.dist }}"</span>
               <span class="distance-status">
                 @if (Math.abs(scenario.distInfo.dist - 24) <= 0.15) {
                   24" Distance (Optimal)
                 } @else if (Math.abs(scenario.distInfo.dist - 18) <= 0.15) {
-                  18" Distance (Close Combat)
+                  18" Distance (mid-range)
                 } @else {
-                  Within 18"–24" Corridor ✓
+                  Below 18"–24" Corridor ✗
+                }
+              </span>
+            </div>
+            <div
+              class="distance-badge classification-badge"
+              [class.classification-shooting]="scenario.distInfo.dist > 24"
+              [class.classification-versatile]="scenario.distInfo.dist > 12 && scenario.distInfo.dist <= 24"
+              [class.classification-close]="scenario.distInfo.dist <= 12"
+            >
+              <span class="distance-label">Battlefield Classification</span>
+              <span class="classification-value">
+                @if (scenario.distInfo.dist >= 24) {
+                  Shooting Grounds
+                } @else if (scenario.distInfo.dist >= 12) {
+                  Versatile Combat
+                } @else {
+                  Close Combat Brawl
                 }
               </span>
             </div>

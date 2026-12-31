@@ -1,5 +1,5 @@
 .deployment-generator {
-  height: 100vh;
+  height: 90vh;
   max-height: 100vh;
   overflow: hidden;
   background: #090d16;
@@ -360,6 +360,35 @@
   text-align: center;
 }
 
+.classification-badge {
+  .distance-label {
+    color: inherit;
+  }
+}
+
+.classification-value {
+  display: block;
+  font: 700 1rem monospace;
+}
+
+.classification-shooting {
+  background: rgba(56, 189, 248, 0.15);
+  border-color: rgba(56, 189, 248, 0.4);
+  color: #7dd3fc;
+}
+
+.classification-versatile {
+  background: rgba(249, 115, 22, 0.15);
+  border-color: rgba(249, 115, 22, 0.4);
+  color: #fdba74;
+}
+
+.classification-close {
+  background: rgba(239, 68, 68, 0.15);
+  border-color: rgba(239, 68, 68, 0.4);
+  color: #fca5a5;
+}
+
 .distance-label {
   display: block;
   font: 0.5625rem monospace;
@@ -370,7 +399,7 @@
 
 .distance-value {
   display: block;
-  font: 700 0.875rem monospace;
+  font: 700 1.25rem monospace;
   color: #6ee7b7;
 }
 

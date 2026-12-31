@@ -6,18 +6,18 @@
       {
         "id": "alternating-sectors",
         "title": "Alternating Sectors",
-        "description": "Player zones alternate across the battlefield for maximum tactical variance.",
+        "description": "Beneath choking ash and flickering flares, rival warbands dig into the shattered ribs of a dying sector. Every pocket of rubble holds a desperate garrison, staring across blood-slicked craters at foes who loom on every side. In this fractured meat-grinder, there is no true front line—only the deafening certainty of the next crossfire.",
         "shape": "rect",
         "isSplit": true,
         "variants": [
           {
             "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 12 },
-              { "player": 1, "type": "rect", "x": 24, "y": 0, "w": 12, "h": 12 },
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 12, "h": 12 },
-              { "player": 1, "type": "rect", "x": 12, "y": 36, "w": 12, "h": 12 },
-              { "player": 0, "type": "rect", "x": 36, "y": 36, "w": 12, "h": 12 },
-              { "player": 1, "type": "rect", "x": 60, "y": 36, "w": 12, "h": 12 }
+              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 18 },
+              { "player": 1, "type": "rect", "x": 30, "y": 0, "w": 12, "h": 18 },
+              { "player": 0, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 18 },
+              { "player": 1, "type": "rect", "x": 0, "y": 30, "w": 12, "h": 18 },
+              { "player": 0, "type": "rect", "x": 30, "y": 30, "w": 12, "h": 18 },
+              { "player": 1, "type": "rect", "x": 60, "y": 30, "w": 12, "h": 18 }
             ]
           }
         ]
@@ -25,7 +25,7 @@
       {
         "id": "angled-frontlines",
         "title": "Angled Frontlines",
-        "description": "Parallelogram-shaped zones creating diagonal battle lines with 24-inch spacing.",
+        "description": "Through smoke-choked ruins and burning craters, both armies press forward in slanted, relentless wedges. While the flanks vanish into flickering shadows, the full weight of the coming clash coils across the ash-strewn no-man’s-land between them. There is no escaping the crooked geometry of this slaughter—once the first volleys roar, the only way out is straight through the fire.",
         "shape": "rect",
         "isSplit": false,
         "comment": "Large parallelograms spanning most of board width",
@@ -40,8 +40,8 @@
       },
       {
         "id": "bastion-and-flank",
-        "title": "Bastion & Flank (Mixed)",
-        "description": "Combines angular and round zones on different battlefield edges.",
+        "title": "Bastion & Flank",
+        "description": "Heavy bastions bristle with iron behind scarred walls while isolated drop-pockets smolder along the far edges of the ash-wastes. Every garrison braces for the hammer to fall, watching the shadows on its flank where rival hunters already gather for the kill. In this brutal pincer, whoever fails to hold the line will be crushed between stone and storm.",
         "shape": "mixed",
         "isSplit": true,
         "variants": [
@@ -57,8 +57,8 @@
       },
       {
         "id": "circle-flanks",
-        "title": "Circle Flanks (Cross-edge)",
-        "description": "Combination of corner quarter-circle and opposite semicircle.",
+        "title": "Circle Flanks",
+        "description": "Twin hosts sweep into the ash-choked ruins in wide, curving horns, their centers pulled back behind smoking trenches while ironclad flanks lunge forward through the dark. Across the cavernous killzone between them, distant flares catch the glint of advancing barrels poised to close the jaws. Whoever breaks the opposing crescent first will spill straight into the bleeding heart of the line.",
         "shape": "round",
         "isSplit": true,
         "variants": [
@@ -76,8 +76,8 @@
       },
       {
         "id": "corner-deployment",
-        "title": "Corner Deployment (Rectangles)",
-        "description": "Diagonally opposed zones in corners for dynamic flanking.",
+        "title": "Corner Deployment",
+        "description": "Opposing battle-groups secure opposite fortified quadrants, turning the contested center into a wide diagonal killzone. Forward scouts sweep the open flanks while heavy armor stages inside the perimeter, preparing to pivot toward whichever avenue offers the cleanest breakthrough. Victory belongs to the commander who dominates the exposed approaches before the enemy can lock down the crossroads.",
         "shape": "rect",
         "isSplit": false,
         "variants": [
@@ -104,7 +104,7 @@
       {
         "id": "corner-stronghold",
         "title": "Corner Stronghold (Combined)",
-        "description": "Each player gets a rectangular zone plus a rounded corner fortification.",
+        "description": "Each commander anchors a fortified supply base in opposite corners while extending a sharp, angled vanguard wedge deep toward the enemy’s perimeter. With both frontlines compressed across a narrow diagonal corridor, forward elements sit within immediate striking distance before the first shot is even fired. Whoever seizes the initiative and breaks the opposing salient will roll straight into the unguarded heart of the stronghold.",
         "shape": "mixed",
         "isSplit": true,
         "variants": [
@@ -129,7 +129,7 @@
       {
         "id": "dawn-of-war",
         "title": "Dawn of War (Long Edges)",
-        "description": "Classic opposing deployment along the 72\" edges.",
+        "description": "Both battle-groups deploy along broad, parallel frontlines stretching across the entire width of the sector. Between the fortified staging belts lies an open strip of contested no-man’s-land, swept by overlapping fields of fire and zeroed-in artillery lanes. With nowhere to hide a flank, the engagement will be decided by disciplined maneuver and sheer firepower across the center.",
         "shape": "rect",
         "isSplit": false,
         "variants": [

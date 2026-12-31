@@ -533,13 +533,13 @@ export class TabletopDeploymentGeneratorComponent {
       const mx = (x1 + x2) / 2;
       const my = (y1 + y2) / 2;
       const badgeText = `↔ ${this.fmtLenShort(dist)}`;
-      const badgeW = Math.max(100, badgeText.length * 10 + 24);
-      const badgeH = 36;
+      const badgeW = Math.max(70, badgeText.length * 10);
+      const badgeH = 24;
 
       parts.push(`
         <line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#ffffff" stroke-width="3" stroke-dasharray="8,6" marker-start="url(#arrowWhite)" marker-end="url(#arrowWhite)" opacity="0.9"/>
         <g filter="url(#distanceBadgeGlow)">
-          <rect x="${mx - badgeW / 2}" y="${my - badgeH / 2}" width="${badgeW}" height="${badgeH}" rx="18" fill="#0f172a" stroke="#f87171" stroke-width="2.5" opacity="0.98"/>
+          <rect x="${mx - badgeW / 2}" y="${my - badgeH / 2}" width="${badgeW}" height="${badgeH}" rx="8" fill="#0f172a" stroke="#f87171" stroke-width="1.5" opacity="0.98"/>
         </g>
         <text x="${mx}" y="${my + 6}" fill="#fca5a5" font-family="monospace" font-size="16" font-weight="700" text-anchor="middle" letter-spacing="0.5">${badgeText}</text>
       `);
@@ -591,7 +591,7 @@ export class TabletopDeploymentGeneratorComponent {
     const unitMode = this.state().unitMode;
     if (unitMode === 'inch') return `${val}"`;
     if (unitMode === 'cm') return `${cm}cm`;
-    return `${val}" (${cm}cm)`;
+    return `${val}"`;
   }
 
   private randItem<T>(arr: T[]): T {
