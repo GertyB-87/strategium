@@ -58,6 +58,23 @@ button, a, input, select, textarea {
   --app-muted: #b0b0b0;
   --app-surface: #252427;
 }
+.deployment-generator .header-controls .keyboard-hint .create-map-label { display: none; }
+.scenario-select-panel {
+  max-width: calc(100vw - 1rem);
+}
+.scenario-select-panel .mat-mdc-option .mdc-list-item__primary-text {
+  white-space: nowrap;
+  font-size: 0.75rem;
+}
+@media (orientation: landscape) {
+  .deployment-generator .header-controls .keyboard-hint { display: flex; }
+}
+@media (orientation: portrait) {
+  .deployment-generator .header-controls .keyboard-hint { display: flex; }
+  .deployment-generator .header-controls .keyboard-hint kbd,
+  .deployment-generator .header-controls .keyboard-hint .regenerate-label { display: none; }
+  .deployment-generator .header-controls .keyboard-hint .create-map-label { display: inline; }
+}
 .create-tabletop-match-dialog-panel,
 .create-fab-match-dialog-panel {
   width: min(70rem, calc(100vw - 1rem)) !important;

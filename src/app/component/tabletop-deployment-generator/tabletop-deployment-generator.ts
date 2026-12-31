@@ -24,6 +24,7 @@ import scenariosJson from '../../data/deployment-scenarios.json';
 const SCALE = 8;
 const BOARD_W = 72;
 const BOARD_H = 48;
+const SVG_VIEWBOX = '-40 -30 656 442';
 const MIN_AREA_SQIN = 430;
 
 const PLAYER_STYLES = [
@@ -48,6 +49,18 @@ export class TabletopDeploymentGeneratorComponent {
   readonly Math = Math;
 
   readonly svgContent = computed(() => this.sanitizer.bypassSecurityTrustHtml(this.getSvgContent()));
+
+  readonly battlefieldMetrics = computed(() => {
+    const zones = this.state().currentScenario?.zones;
+    if (!zones) return null;
+
+    const claimedArea = zones.reduce((total, zone) => total + this.computeZoneArea(zone), 0);
+    return {
+      noMansLandArea: Math.max(0, Math.round(BOARD_W * BOARD_H - claimedArea)),
+      player1Frontline: this.fmtInches(this.computeFrontlineLength(0, zones)),
+      player2Frontline: this.fmtInches(this.computeFrontlineLength(1, zones)),
+    };
+  });
 
   readonly availableScenarios = computed(() => {
     return this.buildArchetypes();
@@ -433,11 +446,11 @@ export class TabletopDeploymentGeneratorComponent {
 
   getSvgContent(): string {
     const scenario = this.state().currentScenario;
-    if (!scenario) return '<svg viewBox="-72 -44 864 568" class="battlefield-svg" xmlns="http://www.w3.org/2000/svg"></svg>';
+    if (!scenario) return `<svg viewBox="${SVG_VIEWBOX}" class="battlefield-svg" xmlns="http://www.w3.org/2000/svg"></svg>`;
 
     const parts: string[] = [];
 
-    parts.push('<svg id="boardSvg" viewBox="-72 -44 864 568" class="battlefield-svg" xmlns="http://www.w3.org/2000/svg">');
+    parts.push(`<svg id="boardSvg" viewBox="${SVG_VIEWBOX}" class="battlefield-svg" xmlns="http://www.w3.org/2000/svg">`);
 
     // Defs for distance line arrows and filters
     parts.push(`
@@ -456,7 +469,7 @@ export class TabletopDeploymentGeneratorComponent {
       </defs>
     `);
 
-    parts.push(`<rect x="-72" y="-44" width="864" height="568" fill="#0b1120"/>`);
+    parts.push(`<rect x="-40" y="-30" width="656" height="442" fill="#0b1120"/>`);
     parts.push(`<rect x="0" y="0" width="${BOARD_W * SCALE}" height="${BOARD_H * SCALE}" fill="#131c2e" stroke="#475569" stroke-width="2.5"/>`);
 
     // Grids
@@ -498,8 +511,6 @@ export class TabletopDeploymentGeneratorComponent {
       parts.push(`<text x="${x * SCALE}" y="-14" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="middle">${label}</text>`);
       parts.push(`<text x="${x * SCALE}" y="${BOARD_H * SCALE + 22}" fill="#64748b" font-family="monospace" font-size="11" text-anchor="middle">${label}</text>`);
     }
-    parts.push(`<text x="${(BOARD_W * SCALE) / 2}" y="-29" fill="#e2e8f0" font-family="sans-serif" font-size="12" font-weight="600" text-anchor="middle">Battlefield Width: ${this.fmtLen(BOARD_W)}</text>`);
-
     for (let y = 0; y <= BOARD_H; y += 12) {
       const label = currentState.unitMode === 'cm' ? `${this.inchToCm(y)}` : `${y}"`;
       parts.push(`<text x="-14" y="${y * SCALE + 4}" fill="#94a3b8" font-family="monospace" font-size="11" text-anchor="end">${label}</text>`);
@@ -583,6 +594,11 @@ export class TabletopDeploymentGeneratorComponent {
     if (unitMode === 'inch') return `${val}"`;
     if (unitMode === 'cm') return `${cm} cm`;
     return `${val}" / ${cm} cm`;
+  }
+
+  private fmtInches(inch: number): string {
+    const val = Number.isInteger(inch) ? inch : Number(inch.toFixed(1));
+    return `${val}"`;
   }
 
   private fmtLenShort(inch: number): string {
@@ -686,6 +702,197 @@ export class TabletopDeploymentGeneratorComponent {
   private computePlayerArea(zones: Zone[]): number {
     const total = zones.reduce((sum, z) => sum + this.computeZoneArea(z), 0);
     return Math.round(total);
+  }
+
+  private computeFrontlineLength(player: number, zones: Zone[]): number {
+    const step = 0.1;
+    const epsilon = 1e-6;
+    let length = 0;
+
+    for (const zone of zones) {
+      if (zone.player !== player) continue;
+
+      const otherZones = zones.filter(candidate => candidate !== zone);
+      for (const segment of this.sampleZonePerimeter(zone, step)) {
+        const midpoint = {
+          x: (segment.start.x + segment.end.x) / 2,
+          y: (segment.start.y + segment.end.y) / 2,
+        };
+
+        if (
+          midpoint.x <= epsilon ||
+          midpoint.x >= BOARD_W - epsilon ||
+          midpoint.y <= epsilon ||
+          midpoint.y >= BOARD_H - epsilon ||
+          otherZones.some(otherZone => this.isPointInZone(midpoint, otherZone))
+        ) {
+          continue;
+        }
+
+        length += Math.hypot(
+          segment.end.x - segment.start.x,
+          segment.end.y - segment.start.y,
+        );
+      }
+    }
+
+    return Math.round(length * 10) / 10;
+  }
+
+  private sampleZonePerimeter(
+    zone: Zone,
+    maxStep: number,
+  ): Array<{ start: { x: number; y: number }; end: { x: number; y: number } }> {
+    const segments: Array<{ start: { x: number; y: number }; end: { x: number; y: number } }> = [];
+
+    const addLine = (start: { x: number; y: number }, end: { x: number; y: number }): void => {
+      const distance = Math.hypot(end.x - start.x, end.y - start.y);
+      const steps = Math.max(1, Math.ceil(distance / maxStep));
+      let previous = start;
+
+      for (let i = 1; i <= steps; i++) {
+        const next = {
+          x: start.x + ((end.x - start.x) * i) / steps,
+          y: start.y + ((end.y - start.y) * i) / steps,
+        };
+        segments.push({ start: previous, end: next });
+        previous = next;
+      }
+    };
+
+    const addArc = (
+      cx: number,
+      cy: number,
+      radius: number,
+      startAngle: number,
+      endAngle: number,
+    ): { start: { x: number; y: number }; end: { x: number; y: number } } => {
+      const arcLength = radius * Math.abs(endAngle - startAngle);
+      const steps = Math.max(1, Math.ceil(arcLength / maxStep));
+      const start = {
+        x: cx + Math.cos(startAngle) * radius,
+        y: cy + Math.sin(startAngle) * radius,
+      };
+      let previous = start;
+
+      for (let i = 1; i <= steps; i++) {
+        const angle = startAngle + ((endAngle - startAngle) * i) / steps;
+        const next = {
+          x: cx + Math.cos(angle) * radius,
+          y: cy + Math.sin(angle) * radius,
+        };
+        segments.push({ start: previous, end: next });
+        previous = next;
+      }
+
+      return { start, end: previous };
+    };
+
+    const addClosedPath = (points: Array<{ x: number; y: number }>): void => {
+      for (let i = 0; i < points.length; i++) {
+        addLine(points[i], points[(i + 1) % points.length]);
+      }
+    };
+
+    if (zone.type === 'rect') {
+      const { x, y, w, h } = zone;
+      addClosedPath([
+        { x, y },
+        { x: x + w, y },
+        { x: x + w, y: y + h },
+        { x, y: y + h },
+      ]);
+    } else if (zone.type === 'poly') {
+      addClosedPath(zone.points);
+    } else if (zone.type === 'semicircle') {
+      const angles = {
+        top: [0, Math.PI],
+        bottom: [Math.PI, 2 * Math.PI],
+        left: [-Math.PI / 2, Math.PI / 2],
+        right: [Math.PI / 2, 1.5 * Math.PI],
+      }[zone.edge];
+      const arc = addArc(zone.cx, zone.cy, zone.r, angles[0], angles[1]);
+      addLine(arc.end, arc.start);
+    } else {
+      const angles = {
+        tl: [0, Math.PI / 2],
+        tr: [Math.PI / 2, Math.PI],
+        br: [Math.PI, 1.5 * Math.PI],
+        bl: [1.5 * Math.PI, 2 * Math.PI],
+      }[zone.corner];
+      const center = { x: zone.cx, y: zone.cy };
+      const arc = addArc(zone.cx, zone.cy, zone.r, angles[0], angles[1]);
+      addLine(center, arc.start);
+      addLine(arc.end, center);
+    }
+
+    return segments;
+  }
+
+  private isPointInZone(point: { x: number; y: number }, zone: Zone): boolean {
+    const epsilon = 1e-6;
+
+    if (zone.type === 'rect') {
+      return (
+        point.x >= zone.x - epsilon &&
+        point.x <= zone.x + zone.w + epsilon &&
+        point.y >= zone.y - epsilon &&
+        point.y <= zone.y + zone.h + epsilon
+      );
+    }
+
+    if (zone.type === 'semicircle' || zone.type === 'quartercircle') {
+      const dx = point.x - zone.cx;
+      const dy = point.y - zone.cy;
+      if (dx * dx + dy * dy > zone.r * zone.r + epsilon) return false;
+
+      if (zone.type === 'semicircle') {
+        if (zone.edge === 'top') return dy >= -epsilon;
+        if (zone.edge === 'bottom') return dy <= epsilon;
+        if (zone.edge === 'left') return dx >= -epsilon;
+        return dx <= epsilon;
+      }
+
+      if (zone.corner === 'tl') return dx >= -epsilon && dy >= -epsilon;
+      if (zone.corner === 'tr') return dx <= epsilon && dy >= -epsilon;
+      if (zone.corner === 'br') return dx <= epsilon && dy <= epsilon;
+      return dx >= -epsilon && dy <= epsilon;
+    }
+
+    let isInside = false;
+    for (let i = 0, j = zone.points.length - 1; i < zone.points.length; j = i++) {
+      const start = zone.points[j];
+      const end = zone.points[i];
+      if (this.isPointOnSegment(point, start, end, epsilon)) return true;
+
+      const crossesRay = (start.y > point.y) !== (end.y > point.y);
+      if (
+        crossesRay &&
+        point.x < start.x + ((point.y - start.y) * (end.x - start.x)) / (end.y - start.y)
+      ) {
+        isInside = !isInside;
+      }
+    }
+
+    return isInside;
+  }
+
+  private isPointOnSegment(
+    point: { x: number; y: number },
+    start: { x: number; y: number },
+    end: { x: number; y: number },
+    epsilon: number,
+  ): boolean {
+    const dx = end.x - start.x;
+    const dy = end.y - start.y;
+    const lengthSquared = dx * dx + dy * dy;
+    if (lengthSquared === 0) return Math.hypot(point.x - start.x, point.y - start.y) <= epsilon;
+
+    const projection = ((point.x - start.x) * dx + (point.y - start.y) * dy) / lengthSquared;
+    if (projection < -epsilon || projection > 1 + epsilon) return false;
+
+    const cross = (point.x - start.x) * dy - (point.y - start.y) * dx;
+    return Math.abs(cross) <= epsilon * Math.sqrt(lengthSquared);
   }
 
   private computeMinDistance(zones: Zone[]): DistanceInfo {

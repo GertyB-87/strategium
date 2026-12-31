@@ -103,8 +103,6 @@
   height: 2rem;
   white-space: nowrap;
 
-  @media (min-width: 640px) { display: flex; }
-
   &.clickable {
     cursor: pointer;
 
@@ -213,8 +211,8 @@
 
 
 .scenario-select-header {
-  min-width: 180px;
-  max-width: 220px;
+  width: max-content;
+  max-width: calc(100vw - 1rem);
   background: #1a2234;
   border: 1px solid #28354d;
   border-radius: 0.375rem;
@@ -278,24 +276,6 @@
   align-items: center;
   justify-content: center;
   padding: 0.5rem;
-
-  svg {
-    max-width: 100%;
-    max-height: 100%;
-    width: auto !important;
-    height: auto !important;
-    display: block;
-    user-select: none;
-  }
-}
-
-.battlefield-svg {
-  max-width: 100%;
-  max-height: 100%;
-  width: auto !important;
-  height: auto !important;
-  display: block;
-  user-select: none;
 }
 
 .info-panel {
@@ -360,11 +340,40 @@
   text-align: center;
 }
 
+.badge-separator {
+  width: 100%;
+  height: 1px;
+  background: #28354d;
+}
+
 .classification-badge {
   .distance-label {
     color: inherit;
   }
 }
+
+.metric-badge {
+  background: rgba(59, 130, 246, 0.1);
+  border-color: rgba(59, 130, 246, 0.3);
+
+  .distance-label {
+    color: #93c5fd;
+  }
+}
+
+.metric-value { color: #bfdbfe; }
+
+.frontline-values { margin-top: 0.125rem; }
+
+.frontline-player {
+  display: flex;
+  justify-content: space-between;
+  font: 0.625rem monospace;
+  white-space: nowrap;
+}
+
+.frontline-player-one { color: #60a5fa; }
+.frontline-player-two { color: #f87171; }
 
 .classification-value {
   display: block;
@@ -417,6 +426,13 @@
 }
 
 :host ::ng-deep {
+  .svg-wrapper svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    user-select: none;
+  }
+
   .player-card {
     display: flex;
     align-items: start;
@@ -481,5 +497,35 @@
   @keyframes zoneFade {
     from { opacity: 0.4; transform: scale(0.995); }
     to { opacity: 1; transform: scale(1); }
+  }
+}
+
+@media (max-width: 1023px) {
+  .deployment-generator {
+    height: auto;
+    min-height: 90dvh;
+    max-height: none;
+    overflow: visible;
+  }
+
+  .main-content {
+    display: flex;
+    flex: 1 0 auto;
+    flex-direction: column;
+    overflow: visible;
+  }
+
+  .board-section {
+    flex: none;
+  }
+
+  .board-container {
+    flex: none;
+    aspect-ratio: 864 / 568;
+  }
+
+  .controls-sidebar {
+    flex: none;
+    overflow: visible;
   }
 }

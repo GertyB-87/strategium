@@ -2,13 +2,7 @@
   <header class="generator-header">
     <div class="header-content">
       <div class="header-left">
-        <div class="icon-container">
-          <svg class="header-icon" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
-            <rect x="3" y="5" width="18" height="14" rx="2" stroke-opacity="0.7"/>
-            <path d="M12 5v14M3 12h18" stroke-dasharray="2 2"/>
-            <circle cx="12" cy="12" r="2.5" fill="currentColor" stroke="none"/>
-          </svg>
-        </div>
+
         <div>
           <h1 class="header-title">
             Deployment Zone Generator
@@ -20,6 +14,8 @@
       <div class="header-controls">
         <mat-select
           class="scenario-select-header"
+          panelClass="scenario-select-panel"
+          panelWidth="max-content"
           [value]="state().currentScenario ? (state().currentScenario!.arch.title + '|||' + ((state().currentScenario!.variantNumber || 1) - 1)) : ''"
           (selectionChange)="selectSpecificScenario($event.value)"
           placeholder="Select Scenario..."
@@ -30,10 +26,11 @@
           }
         </mat-select>
 
-        <div class="keyboard-hint clickable" (click)="clearAndGenerate()">
+        <button type="button" class="keyboard-hint clickable" (click)="clearAndGenerate()">
           <kbd>Space</kbd>
-          <span>Regenerate</span>
-        </div>
+          <span class="regenerate-label">Regenerate</span>
+          <span class="create-map-label">Random Map</span>
+        </button>
       </div>
     </div>
   </header>
@@ -54,19 +51,21 @@
               </h3>
               <p class="scenario-desc">{{ scenario.arch.desc }}</p>
             </div>
+            <div class="badge-separator" aria-hidden="true"></div>
             <div class="distance-badge">
               <span class="distance-label">Frontline Distance (12"–24")</span>
               <span class="distance-value">{{ scenario.distInfo.dist }}"</span>
               <span class="distance-status">
-                @if (Math.abs(scenario.distInfo.dist - 24) <= 0.15) {
+                @if (scenario.distInfo.dist >= 24) {
                   24" Distance (Optimal)
-                } @else if (Math.abs(scenario.distInfo.dist - 18) <= 0.15) {
-                  18" Distance (mid-range)
+                } @else if (scenario.distInfo.dist >= 12) {
+                  > 18" Distance (mid-range)
                 } @else {
                   Below 18"–24" Corridor ✗
                 }
               </span>
             </div>
+            <div class="badge-separator" aria-hidden="true"></div>
             <div
               class="distance-badge classification-badge"
               [class.classification-shooting]="scenario.distInfo.dist > 24"
@@ -84,6 +83,27 @@
                 }
               </span>
             </div>
+            @if (battlefieldMetrics(); as metrics) {
+              <div class="badge-separator" aria-hidden="true"></div>
+              <div class="distance-badge metric-badge">
+                <span class="distance-label">No-Man's Land Area</span>
+                <span class="classification-value metric-value">{{ metrics.noMansLandArea }} sq in</span>
+              </div>
+            <div class="badge-separator" aria-hidden="true"></div>
+              <div class="distance-badge metric-badge">
+                <span class="distance-label">Frontline Length</span>
+                <div class="frontline-values">
+                  <div class="frontline-player frontline-player-one">
+                    <span>Player 1</span>
+                    <span>{{ metrics.player1Frontline }}</span>
+                  </div>
+                  <div class="frontline-player frontline-player-two">
+                    <span>Player 2</span>
+                    <span>{{ metrics.player2Frontline }}</span>
+                  </div>
+                </div>
+              </div>
+            }
           </div>
 
           <!-- Player Details Grid -->

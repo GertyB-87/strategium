@@ -1,465 +1,465 @@
 {
   "$schema": "deployment-scenarios-schema",
   "version": "1.0",
-  "description": "Tabletop deployment zone configurations for 72x48 inch battlefield (2 players). All measurements in inches, using 6-inch grid multiples.",
+  "description": "This 72-by-48-inch killing ground, marked in six-inch increments, is a wasteland of ash, shattered stone, and cratered earth where cover is scarce and every open lane invites a volley. Two forces hold battered positions across the no-man's-land beneath a smoke-choked sky and the distant thunder of guns. Commanders must spend lives and munitions carefully; hesitation gives the enemy time to turn the field into a mass grave.",
   "scenarios": [
-      {
-        "id": "alternating-sectors",
-        "title": "Alternating Sectors",
-        "description": "Beneath choking ash and flickering flares, rival warbands dig into the shattered ribs of a dying sector. Every pocket of rubble holds a desperate garrison, staring across blood-slicked craters at foes who loom on every side. In this fractured meat-grinder, there is no true front line—only the deafening certainty of the next crossfire.",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 18 },
-              { "player": 1, "type": "rect", "x": 30, "y": 0, "w": 12, "h": 18 },
-              { "player": 0, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 18 },
-              { "player": 1, "type": "rect", "x": 0, "y": 30, "w": 12, "h": 18 },
-              { "player": 0, "type": "rect", "x": 30, "y": 30, "w": 12, "h": 18 },
-              { "player": 1, "type": "rect", "x": 60, "y": 30, "w": 12, "h": 18 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "angled-frontlines",
-        "title": "Angled Frontlines",
-        "description": "Through smoke-choked ruins and burning craters, both armies press forward in slanted, relentless wedges. While the flanks vanish into flickering shadows, the full weight of the coming clash coils across the ash-strewn no-man’s-land between them. There is no escaping the crooked geometry of this slaughter—once the first volleys roar, the only way out is straight through the fire.",
-        "shape": "rect",
-        "isSplit": false,
-        "comment": "Large parallelograms spanning most of board width",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 42, "y": 12}, {"x": 12, "y": 12}] },
-              { "player": 1, "type": "poly", "points": [{"x": 30, "y": 36}, {"x": 60, "y": 36}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "bastion-and-flank",
-        "title": "Bastion & Flank",
-        "description": "Heavy bastions bristle with iron behind scarred walls while isolated drop-pockets smolder along the far edges of the ash-wastes. Every garrison braces for the hammer to fall, watching the shadows on its flank where rival hunters already gather for the kill. In this brutal pincer, whoever fails to hold the line will be crushed between stone and storm.",
-        "shape": "mixed",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
-              { "player": 0, "type": "semicircle", "cx": 0, "cy": 36, "r": 12, "edge": "left" },
-              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
-              { "player": 1, "type": "semicircle", "cx": 72, "cy": 12, "r": 12, "edge": "right" }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "circle-flanks",
-        "title": "Circle Flanks",
-        "description": "Twin hosts sweep into the ash-choked ruins in wide, curving horns, their centers pulled back behind smoking trenches while ironclad flanks lunge forward through the dark. Across the cavernous killzone between them, distant flares catch the glint of advancing barrels poised to close the jaws. Whoever breaks the opposing crescent first will spill straight into the bleeding heart of the line.",
-        "shape": "round",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "quartercircle", "cx": 6, "cy": 0, "r": 18, "corner": "tl" },
-              { "player": 1, "type": "quartercircle", "cx": 66, "cy": 48, "r": 18, "corner": "br" },
-              { "player": 1, "type": "quartercircle", "cx": 66, "cy": 0, "r": 18, "corner": "tr" },
-              { "player": 0, "type": "quartercircle", "cx": 6, "cy": 48, "r": 18, "corner": "bl" },
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 6, "h": 48 },
-              { "player": 1, "type": "rect", "x": 66, "y": 0, "w": 6, "h": 48 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "corner-deployment",
-        "title": "Corner Deployment",
-        "description": "Opposing battle-groups secure opposite fortified quadrants, turning the contested center into a wide diagonal killzone. Forward scouts sweep the open flanks while heavy armor stages inside the perimeter, preparing to pivot toward whichever avenue offers the cleanest breakthrough. Victory belongs to the commander who dominates the exposed approaches before the enemy can lock down the crossroads.",
-        "shape": "rect",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
-              { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
-              { "player": 1, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
-              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "corner-stronghold",
-        "title": "Corner Stronghold (Combined)",
-        "description": "Each commander anchors a fortified supply base in opposite corners while extending a sharp, angled vanguard wedge deep toward the enemy’s perimeter. With both frontlines compressed across a narrow diagonal corridor, forward elements sit within immediate striking distance before the first shot is even fired. Whoever seizes the initiative and breaks the opposing salient will roll straight into the unguarded heart of the stronghold.",
-        "shape": "mixed",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
-              { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 },
-              { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 0},{"x": 24, "y": 0}] },
-              { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 48},{"x": 48, "y": 48}] }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 },
-              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
-              { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 48},{"x": 24, "y": 48}] },
-              { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 0},{"x": 48, "y": 0}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "dawn-of-war",
-        "title": "Dawn of War (Long Edges)",
-        "description": "Both battle-groups deploy along broad, parallel frontlines stretching across the entire width of the sector. Between the fortified staging belts lies an open strip of contested no-man’s-land, swept by overlapping fields of fire and zeroed-in artillery lanes. With nowhere to hide a flank, the engagement will be decided by disciplined maneuver and sheer firepower across the center.",
-        "shape": "rect",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 },
-              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 },
-              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "diagonal-split",
-        "title": "Diagonal Split (Ecke & Seite)",
-        "description": "Players distribute across two different edges with 24\" buffer.",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
-              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 12 },
-              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
-              { "player": 1, "type": "rect", "x": 60, "y": 12, "w": 12, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "disordered",
-        "title": "Disordered",
-        "description": "Four triangular zones creating a diamond pattern with alternating players.",
-        "shape": "rect",
-        "isSplit": true,
-        "comment": "Diamond pattern with 12-inch spacing between zones",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 0, "y": 24}, {"x": 72, "y": 0}] },
-              { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 72, "y": 24}, {"x": 72, "y": 48}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "double-flanks",
-        "title": "Double Flanks (Multi-part)",
-        "description": "Each player starts in two separate edge zones (total 576 sq in).",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
-              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
-              { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "double-flanks-alternate",
-        "title": "Double Flanks Alternate",
-        "description": "Each player starts in two separate edge zones (total 576 sq in).",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
-              { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
-              { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "double-semicircles",
-        "title": "Double Semicircles (Multi-part)",
-        "description": "Two semicircles per player along the long edges (total ~452 sq in).",
-        "shape": "round",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
-              { "player": 0, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
-              { "player": 1, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
-              { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "four-corners-grid-2",
-        "title": "Four Corners Alternate",
-        "description": "Four equal zones in corners - perfect for alternating player assignments.",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
-              { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
-              { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "four-corners-grid",
-        "title": "Four Corners Grid",
-        "description": "Four equal zones in corners - perfect for alternating player assignments.",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
-              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
-              { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
-              { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "four-equal-curves",
-        "title": "Four Equal Curves",
-        "description": "Four equal semicircular zones - balanced for alternating patterns.",
-        "shape": "round",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
-              { "player": 1, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
-              { "player": 0, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
-              { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "frontal-clash",
-        "title": "Frontal Clash",
-        "description": "Stepped formations on short edges creating narrow engagement corridor.",
-        "shape": "rect",
-        "isSplit": false,
-        "comment": "Notched zones: approximately 72-inch × 18-inch with notches",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 18}, {"x": 24, "y": 18}, {"x": 24, "y": 12}, {"x": 0, "y": 12}] },
-              { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 0, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 30}, {"x": 48, "y": 30}, {"x": 48, "y": 36}, {"x": 72, "y": 36}, {"x": 72, "y": 48}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "hammer-and-anvil",
-        "title": "Hammer & Anvil (Short Edges)",
-        "description": "Deployment at the two 48\" short sides with deep center.",
-        "shape": "rect",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 },
-              { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 },
-              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "offset-edges",
-        "title": "Offset Edges",
-        "description": "Centered or slightly offset rectangles along opposing edges.",
-        "shape": "rect",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 12, "y": 0, "w": 48, "h": 12 },
-              { "player": 1, "type": "rect", "x": 12, "y": 36, "w": 48, "h": 12 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
-              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "pincer-attack",
-        "title": "Pincer Attack (Cross-edge)",
-        "description": "Separate zones on different battlefield edges for maximum variance.",
-        "shape": "rect",
-        "isSplit": true,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
-              { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 24 },
-              { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
-              { "player": 1, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 24 }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "rect", "x": 36, "y": 0, "w": 36, "h": 12 },
-              { "player": 0, "type": "rect", "x": 60, "y": 24, "w": 12, "h": 24 },
-              { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 36, "h": 12 },
-              { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 24 }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "quarter-circles-diagonal",
-        "title": "Quarter Circles (Diagonal)",
-        "description": "Quickly measured by radius from opposing corners.",
-        "shape": "round",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "quartercircle", "cx": 0, "cy": 0, "r": 32, "corner": "tl" },
-              { "player": 1, "type": "quartercircle", "cx": 72, "cy": 48, "r": 32, "corner": "br" }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "quartercircle", "cx": 72, "cy": 0, "r": 32, "corner": "tr" },
-              { "player": 1, "type": "quartercircle", "cx": 0, "cy": 48, "r": 32, "corner": "bl" }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "semicircles-short",
-        "title": "Semicircles (Short Edges)",
-        "description": "Large circular sectors at the two 48\" ends of the battlefield.",
-        "shape": "round",
-        "isSplit": false,
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "semicircle", "cx": 0, "cy": 24, "r": 24, "edge": "left" },
-              { "player": 1, "type": "semicircle", "cx": 72, "cy": 24, "r": 24, "edge": "right" }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "side-battle",
-        "title": "Side Battle",
-        "description": "Diagonal split across battlefield with proper spacing.",
-        "shape": "rect",
-        "isSplit": false,
-        "comment": "Diagonal zones with offset for 24-inch spacing",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 18}, {"x": 0, "y": 48}, {"x": 54, "y": 48}] },
-              { "player": 1, "type": "poly", "points": [{"x": 18, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 30}] }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 0, "y": 30}] },
-              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 18}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "spearhead",
-        "title": "Spearhead",
-        "description": "Triangular spearhead formations pointing toward battlefield center.",
-        "shape": "rect",
-        "isSplit": false,
-        "comment": "Triangle zones with 24-inch gap in center",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 24}, {"x": 0, "y": 48}] },
-              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 24}, {"x": 72, "y": 48}] }
-            ]
-          }
-        ]
-      },
-      {
-        "id": "tactical-push",
-        "title": "Tactical Push",
-        "description": "Interlocking notched zones on opposite edges for tactical depth.",
-        "shape": "rect",
-        "isSplit": false,
-        "comment": "Notched zones: approximately 24-inch × 48-inch with notches",
-        "variants": [
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 0}, {"x": 24, "y": 12}, {"x": 18, "y": 12}, {"x": 18, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 48}, {"x": 0, "y": 48}] },
-              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 0}, {"x": 48, "y": 12}, {"x": 54, "y": 12}, {"x": 54, "y": 36}, {"x": 48, "y": 36}, {"x": 48, "y": 48}, {"x": 72, "y": 48}] }
-            ]
-          },
-          {
-            "zones": [
-              { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 18, "y": 0}, {"x": 18, "y": 12}, {"x": 24, "y": 12}, {"x": 24, "y": 36}, {"x": 18, "y": 36}, {"x": 18, "y": 48}, {"x": 0, "y": 48}] },
-              { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 54, "y": 0}, {"x": 54, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 36}, {"x": 54, "y": 36}, {"x": 54, "y": 48}, {"x": 72, "y": 48}] }
-            ]
-          }
-        ]
-      }
-    ]
+    {
+      "id": "alternating-sectors",
+      "title": "Alternating Sectors",
+      "description": "Beneath choking ash and the sickly glare of dying flares, rival warbands dig into the shattered ribs of a ruined sector where no ground may be called safe. Every pocket of rubble holds a desperate garrison, staring across blood-slicked craters at foes who loom on every side, waiting to spring the trap. In this fractured meat-grinder, there is no true front line—only the deafening certainty of the next crossfire and the grim tally of the fallen.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 18 },
+            { "player": 1, "type": "rect", "x": 30, "y": 0, "w": 12, "h": 18 },
+            { "player": 0, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 18 },
+            { "player": 1, "type": "rect", "x": 0, "y": 30, "w": 12, "h": 18 },
+            { "player": 0, "type": "rect", "x": 30, "y": 30, "w": 12, "h": 18 },
+            { "player": 1, "type": "rect", "x": 60, "y": 30, "w": 12, "h": 18 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "angled-frontlines",
+      "title": "Angled Frontlines",
+      "description": "Through smoke-choked ruins and burning craters, both armies press forward into a brutal collision beneath a sky scarred by falling ordnance. While the outer dark swallows the unguarded and the timid, the full weight of the coming slaughter coils across the ash-strewn no-man's-land between them. Once the first volleys roar and the vox turns to static, mercy is a heresy and the only passage forward is straight through the fire.",
+      "shape": "rect",
+      "isSplit": false,
+      "comment": "Large parallelograms spanning most of board width",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 42, "y": 12}, {"x": 12, "y": 12}] },
+            { "player": 1, "type": "poly", "points": [{"x": 30, "y": 36}, {"x": 60, "y": 36}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "bastion-and-flank",
+      "title": "Bastion & Flank",
+      "description": "Heavy bastions bristle with iron behind scarred walls while isolated drop-pockets smolder along the far reaches of the ash-wastes. Every garrison braces for the hammer to fall, watching the gloom where rival hunters already gather for the kill, bayonets fixed and safeties off. In this brutal pincer, whoever fails to hold the line will be crushed between stone and storm, leaving nothing behind but scorched earth and broken banners.",
+      "shape": "mixed",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+            { "player": 0, "type": "semicircle", "cx": 0, "cy": 36, "r": 12, "edge": "left" },
+            { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+            { "player": 1, "type": "semicircle", "cx": 72, "cy": 12, "r": 12, "edge": "right" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "circle-flanks",
+      "title": "Circle Flanks",
+      "description": "Twin hosts sweep into the ash-choked ruins in enveloping tides, their centers pulled back behind smoking trenches while ironclad vanguards lunge forward through the dark. Across the cavernous killzone between them, distant flares catch the glint of advancing barrels poised to close the jaws upon the unwary. Whoever breaks the opposing reach first will spill straight into the bleeding heart of the enemy's line and carve their victory in ruin.",
+      "shape": "round",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "quartercircle", "cx": 6, "cy": 0, "r": 18, "corner": "tl" },
+            { "player": 1, "type": "quartercircle", "cx": 66, "cy": 48, "r": 18, "corner": "br" },
+            { "player": 1, "type": "quartercircle", "cx": 66, "cy": 0, "r": 18, "corner": "tr" },
+            { "player": 0, "type": "quartercircle", "cx": 6, "cy": 48, "r": 18, "corner": "bl" },
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 6, "h": 48 },
+            { "player": 1, "type": "rect", "x": 66, "y": 0, "w": 6, "h": 48 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corner-deployment",
+      "title": "Corner Deployment",
+      "description": "Opposing battle-groups secure distant fortified redoubts, turning the contested expanse between them into a desolate, unforgiving killzone swept by ash and shrapnel. Recon pickets probe the ruin-choked approaches while heavy armor stages within the gloom, engines growling as they await the order to unleash hell. Victory belongs to the commander who commands the open killing lanes before the enemy can seal the crossroads and starve the assault.",
+      "shape": "rect",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
+            { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
+            { "player": 1, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+            { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "corner-stronghold",
+      "title": "Corner Stronghold",
+      "description": "Each commander anchors a fortified supply sanctum in the far gloom while driving a sharp, desperate vanguard toward the enemy's battered perimeter. With both frontlines compressed across a deadly killing corridor, forward elements sit within immediate striking distance before the first shot shatters the silence. Whoever seizes the initiative and breaks the opposing salient will roll straight into the unguarded heart of the stronghold and put every defender to the sword.",
+      "shape": "mixed",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 24 },
+            { "player": 1, "type": "rect", "x": 48, "y": 24, "w": 24, "h": 24 },
+            { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 0},{"x": 24, "y": 0}] },
+            { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 48},{"x": 48, "y": 48}] }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 24, "h": 24 },
+            { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 24 },
+            { "player": 0, "type": "poly", "points": [{"x": 24, "y": 24}, {"x": 48, "y": 48},{"x": 24, "y": 48}] },
+            { "player": 1, "type": "poly", "points": [{"x": 48, "y": 24}, {"x": 24, "y": 0},{"x": 48, "y": 0}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "dawn-of-war",
+      "title": "Dawn of War",
+      "description": "Both battle-groups deploy along broad, parallel frontlines stretching across the entire reach of the ruined sector, banners snapping in the sulfuric wind. Between the fortified staging belts lies an open strip of contested no-man's-land, swept by overlapping fields of fire and zeroed-in artillery lanes primed to turn flesh to mist. With nowhere to hide from the storm, the engagement will be decided by disciplined maneuver, iron nerve, and sheer firepower across the center.",
+      "shape": "rect",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 },
+            { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 72, "h": 12 },
+            { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 72, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "diagonal-split",
+      "title": "Diagonal Split",
+      "description": "Severed detachments hold out across broken approaches, separated by a yawning expanse of mined slag, wire, and drifting promethium smoke. Neither side can trust its neighbor's cries over the failing vox as merciless raiders prowl the silent gulf between them. Only relentless advance and brutal aggression will stitch the war back together before the enemy devours the stragglers one by one.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+            { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 12 },
+            { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+            { "player": 1, "type": "rect", "x": 60, "y": 12, "w": 12, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "disordered",
+      "title": "Disordered",
+      "description": "Command has collapsed into a cacophony of screaming vox-static, with disparate cohorts clinging to shattered monoliths amid blinding dust-storms and falling ash. Predators slip effortlessly between the gaps of broken formations, turning every rally point into a potential slaughterhouse. Keep your bolters blessed and your eyes on the shadows, for the Throne alone knows where the next blade will strike.",
+      "shape": "rect",
+      "isSplit": true,
+      "comment": "Diamond pattern with 12-inch spacing between zones",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 0, "y": 24}, {"x": 72, "y": 0}] },
+            { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 72, "y": 24}, {"x": 72, "y": 48}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double-flanks",
+      "title": "Double Flanks",
+      "description": "Twin strike-elements crouch in separate, blood-stained ruins while the enemy's main fury boils across the blackened expanse between them. Every order must travel through endless shelling and heresy to keep both wings synchronized for the coming slaughter. He who hesitates to commit his reserves will watch both halves of his host drown in fire and mud.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
+            { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
+            { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
+            { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double-flanks-alternate",
+      "title": "Double Flanks Alternate",
+      "description": "Allied and rival detachments are tangled together in a nightmarish patchwork of smoking trenches, barbed wire, and collapsed aqueducts. Friendly fire is a constant prayer away as desperate gunners loose at every shadow that shifts through the toxic smog. In such madness, only iron discipline, cold hatred, and merciless haste separate the victors from the forgotten dead.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 12 },
+            { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 12 },
+            { "player": 0, "type": "rect", "x": 0, "y": 36, "w": 24, "h": 12 },
+            { "player": 1, "type": "rect", "x": 48, "y": 36, "w": 24, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "double-semicircles",
+      "title": "Double Semicircles",
+      "description": "Two fortified drop-pockets per host swell with dread beneath a ceiling of burning debris and falling casing-rain. Beyond the fragile shelter of their blasted parapets lies a merciless stretch of open crater-fields ripe for saturation bombardment. Break out in unison with wrath in your hearts, or be entombed where your pods first struck the scorched dirt.",
+      "shape": "round",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
+            { "player": 0, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
+            { "player": 1, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
+            { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-corners-grid-2",
+      "title": "Four Corners Alternate",
+      "description": "Four scorched enclaves glare at one another across a grim nexus of artillery craters, shell-casings, and toppled imperial statues. Every advance drags a garrison past rival guns already pre-sighted on the crumbling ruins and choked alleyways. Survive the opening crossfire and claim the marrow of the sector before the heavens tear open and rain ruin.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
+            { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
+            { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
+            { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-corners-grid",
+      "title": "Four Corners Grid",
+      "description": "Four blood-soaked redoubts anchor a maze of ruinous avenues where no commander can afford a single blind spot. Skirmishers trade lethal volleys through the drifting haze while war-machines wake in the rubble to answer the challenge with thunder. Grind the nearest bastion to dust beneath your treads, or watch your own rear perish screaming in the dark.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 18 },
+            { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 18 },
+            { "player": 0, "type": "rect", "x": 0, "y": 30, "w": 24, "h": 18 },
+            { "player": 1, "type": "rect", "x": 48, "y": 30, "w": 24, "h": 18 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "four-equal-curves",
+      "title": "Four Equal Curves",
+      "description": "Four blasted alcoves of equal misery hold armies poised for mutual annihilation across a blackened, ash-choked expanse. Sweeping searchlights pierce the soot-thick air, exposing every panicked movement to patient, unforgiving snipers and heavy gun-teams. Advance with fury, for stagnation on this cursed ground is merely a slower execution.",
+      "shape": "round",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "semicircle", "cx": 18, "cy": 0, "r": 12, "edge": "top" },
+            { "player": 1, "type": "semicircle", "cx": 54, "cy": 0, "r": 12, "edge": "top" },
+            { "player": 0, "type": "semicircle", "cx": 18, "cy": 48, "r": 12, "edge": "bottom" },
+            { "player": 1, "type": "semicircle", "cx": 54, "cy": 48, "r": 12, "edge": "bottom" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "frontal-clash",
+      "title": "Frontal Clash",
+      "description": "Jagged bastions of scrap and shattered ferrocrete funnel both hosts into a choking gauntlet of bolter fire, screaming shrapnel, and blazing promethium. Every forward push crowds more loyal souls into the meat-grinder while heavy guns pound the bottlenecks behind them without pause. Only the most fanatical shock troops, forged in the fires of endless war, will emerge from the smoke alive.",
+      "shape": "rect",
+      "isSplit": false,
+      "comment": "Notched zones: approximately 72-inch × 18-inch with notches",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 18}, {"x": 24, "y": 18}, {"x": 24, "y": 12}, {"x": 0, "y": 12}] },
+            { "player": 1, "type": "poly", "points": [{"x": 0, "y": 48}, {"x": 0, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 30}, {"x": 48, "y": 30}, {"x": 48, "y": 36}, {"x": 72, "y": 36}, {"x": 72, "y": 48}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "hammer-and-anvil",
+      "title": "Hammer & Anvil",
+      "description": "Across a vast, corpse-strewn abyss of ruin, two armies stare down the long, merciless reach of their heaviest ordnance and siege-guns. Battle-tanks rumble forward to shatter the gloom while infantry pray their faith holds against the relentless storm of high-explosive shells. One side will break upon the other's iron before the blood-red sun sets in choking ash.",
+      "shape": "rect",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 },
+            { "player": 1, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 48, "y": 0, "w": 24, "h": 48 },
+            { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 24, "h": 48 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "offset-edges",
+      "title": "Offset Edges",
+      "description": "Battered host-lines glare across a scarred expanse, each probing furiously for the softest seam in the enemy's iron wrath. Exposed positions invite punishing barrages while hardened veterans dig into the mud and brace for the inevitable, howling charge. Seize the initiative with bloody resolve before the enemy's guns finish aligning upon your banner.",
+      "shape": "rect",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 12, "y": 0, "w": 48, "h": 12 },
+            { "player": 1, "type": "rect", "x": 12, "y": 36, "w": 48, "h": 12 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+            { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "pincer-attack",
+      "title": "Pincer Attack",
+      "description": "Split assault groups circle the ruins like starving hounds, seeking to trap the foe in a tightening web of unforgiving crossfire. Every breach promises glory and spoils, yet every overextension risks sudden annihilation from an unseen gun-nest buried in the rubble. Close the jaws without a shred of mercy, lest your own vanguard be cut down and left to rot in the dark.",
+      "shape": "rect",
+      "isSplit": true,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 0, "y": 0, "w": 36, "h": 12 },
+            { "player": 0, "type": "rect", "x": 0, "y": 24, "w": 12, "h": 24 },
+            { "player": 1, "type": "rect", "x": 36, "y": 36, "w": 36, "h": 12 },
+            { "player": 1, "type": "rect", "x": 60, "y": 0, "w": 12, "h": 24 }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "rect", "x": 36, "y": 0, "w": 36, "h": 12 },
+            { "player": 0, "type": "rect", "x": 60, "y": 24, "w": 12, "h": 24 },
+            { "player": 1, "type": "rect", "x": 0, "y": 36, "w": 36, "h": 12 },
+            { "player": 1, "type": "rect", "x": 0, "y": 0, "w": 12, "h": 24 }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quarter-circles-diagonal",
+      "title": "Quarter Circles",
+      "description": "Two vast, smoking amphitheaters of ruin face off across a desolate expanse where every footstep echoes with coming doom. Forward scouts vanish silently into the sulfur fog as heavy armor lumbers relentlessly toward the inevitable, bone-shattering collision. Let the weak cower in the ash; true servants of war march straight into the furnace and claim victory from the flames.",
+      "shape": "round",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "quartercircle", "cx": 0, "cy": 0, "r": 32, "corner": "tl" },
+            { "player": 1, "type": "quartercircle", "cx": 72, "cy": 48, "r": 32, "corner": "br" }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "quartercircle", "cx": 72, "cy": 0, "r": 32, "corner": "tr" },
+            { "player": 1, "type": "quartercircle", "cx": 0, "cy": 48, "r": 32, "corner": "bl" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "semicircles-short",
+      "title": "Semicircles",
+      "description": "Massive fortified craters harbor rival hosts at opposite ends of a blasted, echoing valley of splintered bone and blackened iron. Gun-servitors chitter in the gloom as artillery bleeds endlessly across the open wastes between them, churning earth into mud and fire. Surge out of the shelter with a war-cry and drown the enemy's pride in promethium and lead.",
+      "shape": "round",
+      "isSplit": false,
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "semicircle", "cx": 0, "cy": 24, "r": 24, "edge": "left" },
+            { "player": 1, "type": "semicircle", "cx": 72, "cy": 24, "r": 24, "edge": "right" }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "side-battle",
+      "title": "Side Battle",
+      "description": "Rival hosts clash along a skewed, unforgiving fault-line where ruined cathedrals offer only fleeting shelter from the howling storm of fire. Neither commander enjoys the luxury of a quiet rear as blood-hungry raiders haunt the shattered approaches and prey upon the wounded. Drive hard through the toxic smoke and claim the wreckage before the enemy reclaims its nerve.",
+      "shape": "rect",
+      "isSplit": false,
+      "comment": "Diagonal zones with offset for 24-inch spacing",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 18}, {"x": 0, "y": 48}, {"x": 54, "y": 48}] },
+            { "player": 1, "type": "poly", "points": [{"x": 18, "y": 0}, {"x": 72, "y": 0}, {"x": 72, "y": 30}] }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 54, "y": 0}, {"x": 0, "y": 30}] },
+            { "player": 1, "type": "poly", "points": [{"x": 72, "y": 18}, {"x": 72, "y": 48}, {"x": 18, "y": 48}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "spearhead",
+      "title": "Spearhead",
+      "description": "Aggressive shock-vanguards bristle with tattered banners and roaring chainswords, aimed straight at the throat of the opposing host. Behind them, the ruins groan under the crushing weight of advancing war-engines ready to exploit any bloody breach. Strike first with absolute lethality, or let your own assault shatter uselessly upon the enemy's wrath.",
+      "shape": "rect",
+      "isSplit": false,
+      "comment": "Triangle zones with 24-inch gap in center",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 24}, {"x": 0, "y": 48}] },
+            { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 24}, {"x": 72, "y": 48}] }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "tactical-push",
+      "title": "Tactical Push",
+      "description": "Interlocking fortifications of blasted masonry and jagged iron lock both armies into a grueling war of attrition and grim resolve. Every yard gained demands a steep toll of brass, ceramite, and loyal blood spilled in the choking, soot-filled dark. Grind forward without flinching, for the sector belongs only to those who outlast the shelling and refuse to die.",
+      "shape": "rect",
+      "isSplit": false,
+      "comment": "Notched zones: approximately 24-inch × 48-inch with notches",
+      "variants": [
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 24, "y": 0}, {"x": 24, "y": 12}, {"x": 18, "y": 12}, {"x": 18, "y": 36}, {"x": 24, "y": 36}, {"x": 24, "y": 48}, {"x": 0, "y": 48}] },
+            { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 48, "y": 0}, {"x": 48, "y": 12}, {"x": 54, "y": 12}, {"x": 54, "y": 36}, {"x": 48, "y": 36}, {"x": 48, "y": 48}, {"x": 72, "y": 48}] }
+          ]
+        },
+        {
+          "zones": [
+            { "player": 0, "type": "poly", "points": [{"x": 0, "y": 0}, {"x": 18, "y": 0}, {"x": 18, "y": 12}, {"x": 24, "y": 12}, {"x": 24, "y": 36}, {"x": 18, "y": 36}, {"x": 18, "y": 48}, {"x": 0, "y": 48}] },
+            { "player": 1, "type": "poly", "points": [{"x": 72, "y": 0}, {"x": 54, "y": 0}, {"x": 54, "y": 12}, {"x": 48, "y": 12}, {"x": 48, "y": 36}, {"x": 54, "y": 36}, {"x": 54, "y": 48}, {"x": 72, "y": 48}] }
+          ]
+        }
+      ]
+    }
+  ]
 }
